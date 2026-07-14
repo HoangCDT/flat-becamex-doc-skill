@@ -28,7 +28,7 @@ install_to() {
   rm -rf "$dest"
   mkdir -p "$dest"
   # Copy skill files; exclude dist artifacts
-  rsync -a --exclude 'dist' --exclude '.git' --exclude '.DS_Store' "$SKILL_SRC/" "$dest/"
+  rsync -a --exclude 'dist' --exclude '.git' --exclude '.DS_Store' --exclude 'node_modules' --exclude 'package-lock.json' "$SKILL_SRC/" "$dest/"
   # Ensure install name is becamex-flat-doc even if source folder differs
   if [ -f "$dest/SKILL.md" ]; then
     # keep SKILL.md name field as becamex-flat-doc (already set in packaged copy)

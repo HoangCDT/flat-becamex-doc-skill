@@ -75,16 +75,21 @@ Defined in `flat-doc-base.css`. Do not swap to generic dark-terminal or AI-slop 
 
 ## PDF
 
-Every generated HTML **must** keep the scaffold **PDF** button (`#btn-export-pdf`) and print CSS from `flat-doc-base.css`.
+Every generated HTML **must** keep:
 
-CLI (optional, when user asks to export file without opening browser):
+- Scaffold **PDF** button (`#btn-export-pdf`) + print CSS from `flat-doc-base.css`
+- `data-pdf-title` and `data-pdf-org` on `<body>` (filled with real subtitle / org)
+- Optional: copy `becamex-assets/becamex-logo.png` next to the HTML when distributing standalone
+
+When user asks for a formal PDF (logo header/footer like Becamex AI DMS docs):
 
 ```bash
-bash ~/.cursor/skills/becamex-flat-doc/scripts/export-pdf.sh <path>.html
-# or alias install path:
-bash ~/.cursor/skills/superpowers-visual-docs/scripts/export-pdf.sh <path>.html
+bash ~/.cursor/skills/becamex-flat-doc/scripts/export-pdf.sh <path>.html [out.pdf]
+# optional:
+#   --title "Document Management System API · Becamex AI"
+#   --org "BECAMEX GROUP · Trung tâm chuyển đổi số"
 ```
 
 ## Delivery message
 
-> Spec/plan saved to `<path>.html`. Open in browser (cuộn + TOC bên trái). Nút **PDF** góc phải để xuất. Review toàn bộ nội dung, then reply to approve or request changes.
+> Spec/plan saved to `<path>.html`. Open in browser (cuộn + TOC). PDF thương hiệu (logo header/footer): `bash scripts/export-pdf.sh <path>.html`. Review, then approve or request changes.

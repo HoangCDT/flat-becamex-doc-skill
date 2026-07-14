@@ -531,31 +531,31 @@ cp plan-scaffold.html docs/superpowers/specs/YYYY-MM-DD-topic-design.html
 
         <section id="pdf">
           <h2 class="title-badge"><span class="title-chevron" aria-hidden="true"></span> Xuất PDF</h2>
-          <p>Hai cách (khuyên dùng cả hai đều có trong skill):</p>
+          <p>Giống tài liệu kỹ thuật <strong>Becamex AI / DMS</strong>: mỗi trang có logo header + footer số trang.</p>
           <table>
             <thead>
-              <tr><th>Cách</th><th>Khi nào</th><th>Lệnh / thao tác</th></tr>
+              <tr><th>Cách</th><th>Kết quả</th><th>Lệnh / thao tác</th></tr>
             </thead>
             <tbody>
               <tr>
-                <td>Nút <strong>PDF</strong> trên trang</td>
-                <td>Xem nhanh, chỉnh trang in</td>
-                <td>Bấm nút cam góc phải → Save as PDF (Ẩn header/footer browser nếu cần)</td>
+                <td>CLI Playwright <strong>(chính thức)</strong></td>
+                <td>Logo BECAMEX header + footer trang</td>
+                <td><code>bash scripts/export-pdf.sh path/to/doc.html [out.pdf]</code></td>
               </tr>
               <tr>
-                <td>CLI Chrome headless</td>
-                <td>Batch / agent / CI</td>
-                <td><code>bash scripts/export-pdf.sh path/to/doc.html [out.pdf]</code></td>
+                <td>Nút <strong>PDF</strong> trên trang</td>
+                <td>In nhanh xem trước (không logo lặp)</td>
+                <td>Bấm nút cam góc phải</td>
               </tr>
             </tbody>
           </table>
           <pre><code>bash scripts/export-pdf.sh HUONG-DAN.html ~/Desktop/becamex-flat-huong-dan.pdf
-# hoặc
-CHROME_PATH="/path/to/chrome" bash scripts/export-pdf.sh ./plan.html</code></pre>
+bash scripts/export-pdf.sh ./api.html ./api.pdf --title "Document Management System API · Becamex AI"
+# body: data-pdf-title / data-pdf-org</code></pre>
           <ul class="bullet-list">
-            <li>Cần Google Chrome / Chromium / Edge</li>
-            <li>In A4, ẩn TOC + nút PDF, giữ màu thương hiệu</li>
-            <li>Không dùng Ctrl+P “trần” nếu muốn layout print đã tối ưu — dùng nút PDF hoặc CLI</li>
+            <li>Header: <code>becamex-assets/becamex-logo.png</code> + tiêu đề</li>
+            <li>Footer: đơn vị + <code>Trang N / tổng</code></li>
+            <li>Cần Node.js; lần đầu skill tự <code>npm install</code> Playwright</li>
           </ul>
         </section>
         <hr class="section-divider" />
@@ -571,7 +571,9 @@ CHROME_PATH="/path/to/chrome" bash scripts/export-pdf.sh ./plan.html</code></pre
               <tr><td><code>plan-html-structure.md</code></td><td>Outline section Spec / Plan</td></tr>
               <tr><td><code>example-becamex-flat.html</code></td><td>Ví dụ visual</td></tr>
               <tr><td><code>HUONG-DAN.html</code></td><td>Tài liệu này</td></tr>
-              <tr><td><code>scripts/export-pdf.sh</code></td><td>Tool kết xuất PDF</td></tr>
+              <tr><td><code>becamex-assets/becamex-logo.png</code></td><td>Logo header PDF</td></tr>
+              <tr><td><code>scripts/export-pdf.sh</code></td><td>Wrapper xuất PDF</td></tr>
+              <tr><td><code>scripts/export-pdf.mjs</code></td><td>Playwright: logo + số trang</td></tr>
               <tr><td><code>scripts/install.sh</code></td><td>Cài skill</td></tr>
               <tr><td><code>scripts/package.sh</code></td><td>Đóng gói zip</td></tr>
             </tbody>

@@ -18,6 +18,8 @@ rsync -a \
   --exclude 'dist' \
   --exclude '.git' \
   --exclude '.DS_Store' \
+  --exclude 'node_modules' \
+  --exclude 'package-lock.json' \
   "$SKILL_ROOT/" "$STAGING/$SKILL_NAME/"
 
 # Ensure frontmatter name matches package name

@@ -33,24 +33,35 @@ Hướng dẫn visual (mở bằng browser): [`HUONG-DAN.html`](HUONG-DAN.html) 
 4. `open` file để review trong browser
 5. Xuất PDF nếu cần (bên dưới)
 
-## Xuất PDF
+## Xuất PDF (logo header / footer như tài liệu Becamex AI DMS)
 
-### 1. Nút trên trang (khuyên dùng khi đọc)
+### CLI có thương hiệu — `scripts/export-pdf.sh` (khuyên dùng)
 
-Mở HTML → bấm nút cam **PDF** → trong dialog chọn *Save as PDF* (A4, bật Background graphics nếu cần màu).
+Mỗi trang PDF:
 
-### 2. CLI — `scripts/export-pdf.sh` (Chrome headless)
+- **Header:** logo BECAMEX + tiêu đề tài liệu  
+- **Footer:** đơn vị + `Trang N / tổng`
 
 ```bash
 bash scripts/export-pdf.sh path/to/doc.html
 bash scripts/export-pdf.sh path/to/doc.html ~/Desktop/out.pdf
-
-# Tuỳ chọn: chỉ định Chrome
-CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-  bash scripts/export-pdf.sh ./HUONG-DAN.html
+bash scripts/export-pdf.sh ./api.html ./api.pdf --title "Document Management System API · Becamex AI"
+bash scripts/export-pdf.sh ./api.html --org "BECAMEX GROUP · Trung tâm chuyển đổi số"
 ```
 
-Cần Google Chrome, Chromium hoặc Microsoft Edge.
+Lần đầu tự `npm install` Playwright trong thư mục skill. Cần Node.js + Chrome (channel chrome) hoặc Chromium Playwright.
+
+Metadata tiêu đề / footer (ưu tiên):
+
+1. Flag `--title` / `--org` hoặc env `PDF_TITLE` / `PDF_ORG`
+2. `data-pdf-title` / `data-pdf-org` trên `<body>`
+3. `.doc-subtitle` / `.doc-footer`
+
+Logo: `becamex-assets/becamex-logo.png` cạnh HTML, hoặc bundle trong skill.
+
+### Nút PDF trên trang
+
+Mở HTML → nút cam **PDF** = in nhanh để xem. **Không** gắn logo lặp mỗi trang — dùng CLI khi cần bản chính thức.
 
 ## Tài nguyên trong skill
 
@@ -62,7 +73,9 @@ Cần Google Chrome, Chromium hoặc Microsoft Edge.
 | `plan-scaffold.html` | Template + TOC script + nút PDF |
 | `plan-html-structure.md` | Outline Spec / Plan |
 | `example-becamex-flat.html` | Ví dụ visual |
-| `scripts/export-pdf.sh` | Tool kết xuất PDF |
+| `becamex-assets/becamex-logo.png` | Logo header PDF |
+| `scripts/export-pdf.sh` | Wrapper → Playwright PDF |
+| `scripts/export-pdf.mjs` | Header logo + footer trang (như DMS) |
 | `scripts/install.sh` | Cài skill |
 | `scripts/package.sh` | Đóng gói zip → Desktop |
 

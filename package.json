@@ -1,0 +1,13 @@
+{
+  "name": "becamex-flat-doc",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BECAMEX flat HTML doc skill — Playwright PDF with branded header/footer",
+  "scripts": {
+    "export-pdf": "node scripts/export-pdf.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.61.1"
+  }
+}

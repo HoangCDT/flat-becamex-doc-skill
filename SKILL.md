@@ -52,12 +52,26 @@ Central reference for **flat HTML** specs and plans (BECAMEX). Alias folder: `su
 
 ## PDF export (required capability)
 
+Branded PDF (logo header + footer page numbers) matches **Becamex AI / DMS** technical docs via Playwright:
+
+```bash
+bash scripts/export-pdf.sh <file.html> [out.pdf]
+bash scripts/export-pdf.sh doc.html out.pdf --title "DMS API · Becamex AI"
+```
+
+| Element | Content |
+|---------|---------|
+| Header | `becamex-assets/becamex-logo.png` + title (`--title` / `data-pdf-title` / `.doc-subtitle`) |
+| Footer | org (`--org` / `data-pdf-org` / `.doc-footer`) + `Trang N / total` |
+
+Set on `<body>`: `data-pdf-title` and `data-pdf-org` (scaffold placeholders). Bundle logo beside HTML when shipping standalone, or rely on skill `becamex-assets/`.
+
 | Method | How |
 |--------|-----|
-| Browser | Click `.doc-export-pdf` → system print → Save as PDF |
-| CLI | `bash scripts/export-pdf.sh input.html [output.pdf]` (needs Chrome/Edge) |
+| **CLI (branded)** | `bash scripts/export-pdf.sh …` — **prefer this** for formal PDF |
+| Browser button | Quick print preview only (no repeating logo header) |
 
-Do **not** strip the PDF button or `@media print` rules when generating docs.
+Do **not** strip the PDF button, print CSS, or `data-pdf-*` attributes when generating docs.
 
 ## Install / package (distribution)
 
