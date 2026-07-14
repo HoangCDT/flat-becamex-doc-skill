@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REPLACE_TITLE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* PASTE flat-doc-base.css BELOW THIS LINE */
+
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="progress" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="toc">
+      <div class="toc-brand">BECAMEX <span>·</span> REPLACE_DOC_TYPE</div>
+      <nav>
+        <!-- TOC_LINKS: one <a href="#id">Label</a> per section -->
+      </nav>
+    </aside>
+
+    <main class="doc">
+      <header class="doc-header" id="header">
+        <div class="doc-header-inner">
+          <h1 class="doc-title">REPLACE_DOC_TITLE</h1>
+          <p class="doc-subtitle">REPLACE_DOC_SUBTITLE</p>
+          <p class="doc-meta">
+            <span class="org">BECAMEX GROUP</span> · REPLACE_ORG_UNIT · REPLACE_DATE
+          </p>
+        </div>
+      </header>
+
+      <div class="doc-body">
+        <!-- CONTENT: add <section id="..."> blocks here -->
+        <!--
+        <section id="goal">
+          <h2 class="title-badge">
+            <span class="title-chevron" aria-hidden="true"></span>
+            Section title
+          </h2>
+          ...
+        </section>
+        <hr class="section-divider" />
+        -->
+      </div>
+
+      <footer class="doc-footer">
+        <span>REPLACE_FOOTER_LABEL</span>
+        <span class="bar" aria-hidden="true"></span>
+      </footer>
+    </main>
+  </div>
+
+  <button type="button" class="doc-export-pdf" id="btn-export-pdf" title="Xuất PDF (Ctrl/Cmd+P)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm1 7V3.5L18.5 9H15zM8 13h8v2H8v-2zm0 4h8v2H8v-2zm0-8h5v2H8V9z"/></svg>
+    <span>PDF</span>
+  </button>
+
+  <script>
+    /* Flat doc: scroll progress + active TOC + PDF export */
+    (function () {
+      const progress = document.getElementById("progress");
+      const tocLinks = [...document.querySelectorAll(".toc a")];
+      const sections = tocLinks
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+      const btnPdf = document.getElementById("btn-export-pdf");
+
+      function onScroll() {
+        const scrollTop = document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress) {
+          progress.style.width =
+            scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 + "%" : "0%";
+        }
+        if (!sections.length) return;
+        let current = sections[0];
+        for (const sec of sections) {
+          if (sec.offsetTop - 80 <= scrollTop) current = sec;
+        }
+        tocLinks.forEach((a) => {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + current.id);
+        });
+      }
+
+      function exportPdf() {
+        if (!btnPdf) {
+          window.print();
+          return;
+        }
+        btnPdf.disabled = true;
+        const label = btnPdf.querySelector("span:last-child");
+        const prev = label ? label.textContent : "";
+        if (label) label.textContent = "…";
+        const cleanup = () => {
+          btnPdf.disabled = false;
+          if (label) label.textContent = prev || "PDF";
+          window.removeEventListener("afterprint", cleanup);
+        };
+        window.addEventListener("afterprint", cleanup);
+        setTimeout(() => window.print(), 50);
+        setTimeout(cleanup, 2000);
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      btnPdf?.addEventListener("click", exportPdf);
+    })();
+  </script>
+</body>
+</html>
